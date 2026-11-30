@@ -153,5 +153,9 @@ int main(int argc, char **argv) {
     free(bmp_pixels);
     munmap(fb_mem, finfo.smem_len);
     close(fb_fd);
+
+    fflush(stdout); // Ensure prompt is displayed
+    getchar();      // Blocks until user presses Enter
+
     return 0;
 }
